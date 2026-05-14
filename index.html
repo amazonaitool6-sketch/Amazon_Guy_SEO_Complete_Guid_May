@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#F5F7FF;color:#1a1a2e;min-height:100vh}
+
+.hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);padding:2.5rem 2rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:40px;background:#F5F7FF;clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);border-radius:20px;padding:6px 16px;font-size:12px;color:#fff;font-weight:500;margin-bottom:1.2rem;letter-spacing:0.5px}
+.hero h1{font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:800;color:#fff;line-height:1.1;margin-bottom:0.6rem;text-shadow:0 2px 10px rgba(0,0,0,0.15)}
+.hero p{color:rgba(255,255,255,0.85);font-size:0.95rem;max-width:520px;margin:0 auto 1.8rem;line-height:1.6}
+.hero-stats{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;padding-bottom:1.5rem}
+.stat{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:10px 20px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:#fff}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.8);margin-top:1px;letter-spacing:0.5px}
+
+.nav-pills{display:flex;gap:8px;padding:1rem 1.5rem;background:#fff;border-bottom:2px solid #eef0ff;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(102,126,234,0.08)}
+.nav-pills::-webkit-scrollbar{display:none}
+.pill{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid #e0e4ff;background:#fff;color:#667eea;white-space:nowrap;transition:all 0.2s}
+.pill:hover{background:#f0f0ff;border-color:#667eea}
+.pill.active{background:linear-gradient(135deg,#667eea,#764ba2);border-color:transparent;color:#fff}
+
+.content{padding:1.5rem;max-width:900px;margin:0 auto}
+
+.phase-card{background:#fff;border-radius:20px;margin-bottom:1.2rem;overflow:hidden;box-shadow:0 2px 16px rgba(102,126,234,0.08);border:1.5px solid #eef0ff;transition:box-shadow 0.2s,border-color 0.2s}
+.phase-card:hover{box-shadow:0 4px 24px rgba(102,126,234,0.15)}
+
+.phase-header{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.4rem;cursor:pointer;user-select:none}
+.phase-number{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;flex-shrink:0;color:#fff}
+.p1 .phase-number{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.p2 .phase-number{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.p3 .phase-number{background:linear-gradient(135deg,#43e97b,#38f9d7)}
+.p4 .phase-number{background:linear-gradient(135deg,#fa709a,#fee140)}
+.p5 .phase-number{background:linear-gradient(135deg,#f6d365,#fda085)}
+.pc .phase-number{background:linear-gradient(135deg,#a1c4fd,#c2e9fb)}
+.pr .phase-number{background:linear-gradient(135deg,#ff9a9e,#fecfef)}
+
+.phase-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#1a1a2e}
+.phase-subtitle{font-size:12px;color:#8892b0;margin-top:2px}
+.phase-toggle{color:#b0b8d0;transition:transform 0.3s;font-size:18px;margin-left:auto}
+.phase-card.open .phase-toggle{transform:rotate(180deg)}
+.phase-card.open{border-color:#c5ceff}
+
+.phase-body{padding:0 1.4rem 1.4rem;display:none}
+.phase-card.open .phase-body{display:block}
+
+.step-list{list-style:none}
+.step-item{display:flex;gap:1rem;padding:0.9rem 0;border-bottom:1.5px dashed #eef0ff}
+.step-item:last-child{border-bottom:none}
+.step-counter{width:28px;height:28px;border-radius:8px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:#fff}
+.p1 .step-counter{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.p2 .step-counter{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.p3 .step-counter{background:linear-gradient(135deg,#43e97b,#38f9d7)}
+.p4 .step-counter{background:linear-gradient(135deg,#fa709a,#fee140)}
+.p5 .step-counter{background:linear-gradient(135deg,#f6d365,#fda085)}
+.step-content h4{font-size:14px;font-weight:500;color:#1a1a2e;margin-bottom:5px}
+.step-content p{font-size:13px;color:#5a6480;line-height:1.6}
+
+.tip-box{display:flex;gap:10px;background:#eef9ff;border:1.5px solid #b3e0ff;border-radius:12px;padding:11px 13px;margin-top:10px}
+.tip-box i{color:#4facfe;font-size:16px;flex-shrink:0;margin-top:1px}
+.tip-box p{font-size:12px;color:#2c7db0;line-height:1.5}
+.tip-box strong{color:#1a6a9a}
+
+.warn-box{display:flex;gap:10px;background:#fff5f0;border:1.5px solid #ffc4a8;border-radius:12px;padding:11px 13px;margin-top:10px}
+.warn-box i{color:#f5576c;font-size:16px;flex-shrink:0;margin-top:1px}
+.warn-box p{font-size:12px;color:#c0392b;line-height:1.5}
+
+.success-box{display:flex;gap:10px;background:#f0fff8;border:1.5px solid #9fecce;border-radius:12px;padding:11px 13px;margin-top:10px}
+.success-box i{color:#38f9d7;font-size:16px;flex-shrink:0;margin-top:1px}
+.success-box p{font-size:12px;color:#1a7a55;line-height:1.5}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:11px;padding:3px 10px;border-radius:10px;font-weight:500}
+.t-pink{background:#ffe0f0;color:#c0185a}
+.t-blue{background:#dff0ff;color:#0a6eb4}
+.t-green{background:#dfffef;color:#0a7a45}
+.t-orange{background:#fff0e0;color:#b05a00}
+.t-purple{background:#ede0ff;color:#6a00c8}
+.t-red{background:#ffe0e0;color:#b00000}
+
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.tool-card{background:linear-gradient(135deg,#f8f6ff,#f0f4ff);border:1.5px solid #dde4ff;border-radius:14px;padding:14px}
+.tool-card i{font-size:22px;margin-bottom:8px;display:block}
+.tool-card h4{font-size:13px;font-weight:500;color:#1a1a2e;margin-bottom:4px}
+.tool-card p{font-size:12px;color:#8892b0;line-height:1.5}
+
+.rank-section{background:linear-gradient(135deg,#f8f6ff,#f0f4ff);border-radius:14px;padding:14px;margin:12px 0}
+.rank-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rank-row:last-child{margin-bottom:0}
+.rank-label{font-size:12px;font-weight:500;width:72px;flex-shrink:0}
+.rank-track{flex:1;background:#e0e4ff;border-radius:6px;height:10px;overflow:hidden}
+.rank-fill{height:100%;border-radius:6px}
+.rank-val{font-size:12px;font-weight:500;width:40px;text-align:right;flex-shrink:0}
+
+.checklist-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(max-width:580px){.checklist-grid{grid-template-columns:1fr}}
+.check-item{display:flex;align-items:flex-start;gap:8px;background:linear-gradient(135deg,#f8f6ff,#f0fff8);border:1.5px solid #dde4ff;border-radius:12px;padding:10px 12px}
+.check-item i{color:#43e97b;font-size:16px;flex-shrink:0;margin-top:1px}
+.check-item span{font-size:12px;color:#4a5580;line-height:1.4}
+
+.rules-list{list-style:none;margin-top:10px}
+.rule-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1.5px dashed #eef0ff}
+.rule-item:last-child{border-bottom:none}
+.rule-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#f5576c,#f093fb);flex-shrink:0;margin-top:4px}
+.rule-item p{font-size:13px;color:#5a6480;line-height:1.5}
+.rule-item strong{color:#1a1a2e}
+
+.phase-bar{height:5px;width:100%}
+.p1 .phase-bar{background:linear-gradient(90deg,#f093fb,#f5576c)}
+.p2 .phase-bar{background:linear-gradient(90deg,#4facfe,#00f2fe)}
+.p3 .phase-bar{background:linear-gradient(90deg,#43e97b,#38f9d7)}
+.p4 .phase-bar{background:linear-gradient(90deg,#fa709a,#fee140)}
+.p5 .phase-bar{background:linear-gradient(90deg,#f6d365,#fda085)}
+.pc .phase-bar{background:linear-gradient(90deg,#a1c4fd,#c2e9fb)}
+.pr .phase-bar{background:linear-gradient(90deg,#ff9a9e,#fecfef)}
+
+.new-badge{font-size:10px;background:linear-gradient(135deg,#f6d365,#fda085);color:#fff;padding:2px 8px;border-radius:8px;font-weight:700;margin-left:8px;vertical-align:middle}
+.footer{text-align:center;padding:1.5rem;color:#8892b0;font-size:12px;margin-top:0.5rem}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge"><i class="ti ti-chart-arrows-vertical" aria-hidden="true"></i> Amazon SEO Masterclass Guide</div>
+  <h1>Amazon SEO<br>Step-by-Step Guide</h1>
+  <p>5 phases to dominate organic rankings — from keyword research to AI-powered intent optimization</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">SEO Phases</div></div>
+    <div class="stat"><div class="stat-num">80%</div><div class="stat-label">More impressions page 1</div></div>
+    <div class="stat"><div class="stat-num">1–250</div><div class="stat-label">Ranked threshold</div></div>
+    <div class="stat"><div class="stat-num">30d</div><div class="stat-label">Review cycle</div></div>
+  </div>
+</div>
+
+<div class="nav-pills">
+  <div class="pill active" onclick="goTo('phase1',this)"><span>01</span> Search Terms</div>
+  <div class="pill" onclick="goTo('phase2',this)"><span>02</span> Indexing</div>
+  <div class="pill" onclick="goTo('phase3',this)"><span>03</span> Strike Zone</div>
+  <div class="pill" onclick="goTo('phase4',this)"><span>04</span> Query Report</div>
+  <div class="pill" onclick="goTo('phase5',this)"><span>05</span> AI / Rufus</div>
+  <div class="pill" onclick="goTo('checklist',this)"><i class="ti ti-checkbox" aria-hidden="true"></i> Checklist</div>
+  <div class="pill" onclick="goTo('rules',this)"><i class="ti ti-alert-circle" aria-hidden="true"></i> Rules</div>
+</div>
+
+<div class="content">
+
+  <!-- PHASE 1 -->
+  <div class="phase-card p1 open" id="phase1">
+    <div class="phase-bar"></div>
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number">01</div>
+      <div class="phase-title-wrap">
+        <div class="phase-title">Search Term Optimization</div>
+        <div class="phase-subtitle">Build your master keyword list & place them strategically</div>
+      </div>
+      <i class="ti ti-chevron-down phase-toggle" aria-hidden="true"></i>
+    </div>
+    <div class="phase-body">
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-counter">1</div>
+          <div class="step-content">
+            <h4>Build your Master Keyword List (MKL)</h4>
+            <p>Use Helium 10 Cerebro — enter your ASIN to find all keywords you currently rank for. Use Magnet for new keyword ideas. Check competitor ASINs too. Sort by search volume.</p>
+            <div class="tag-row">
+              <span class="tag t-pink">Helium 10 Cerebro</span>
+              <span class="tag t-pink">Helium 10 Magnet</span>
+              <span class="tag t-blue">Competitor ASIN research</span>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">2</div>
+          <div class="step-content">
+            <h4>Optimize your Title</h4>
+            <p>Place your #1 most important keyword within the FIRST 5 WORDS. Include 2–3 more high-priority keywords naturally throughout the title.</p>
+            <div class="warn-box">
+              <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+              <p><strong>Critical rule:</strong> Never repeat the same keyword 3+ times in your title — Amazon will automatically rewrite your listing!</p>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">3</div>
+          <div class="step-content">
+            <h4>Optimize Bullet Points</h4>
+            <p>Write descriptive bullets that answer real customer questions. Include medium-priority keywords naturally. Lead with the product itself, then your differentiators.</p>
+            <div class="tip-box">
+              <i class="ti ti-bulb" aria-hidden="true"></i>
+              <p><strong>New approach:</strong> Bullet points should be genuinely descriptive — keyword stuffing is outdated. Write for humans first, algorithm second.</p>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">4</div>
+          <div class="step-content">
+            <h4>Optimize Description / A+ Content</h4>
+            <p>Use for storytelling and additional keyword coverage. If you have Brand Registry, use A+ Content — it is far more powerful than a plain description.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-card p2" id="phase2">
+    <div class="phase-bar"></div>
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number">02</div>
+      <div class="phase-title-wrap">
+        <div class="phase-title">Incremental Indexing</div>
+        <div class="phase-subtitle">Get indexed for hundreds of keywords via backend search terms</div>
+      </div>
+      <i class="ti ti-chevron-down phase-toggle" aria-hidden="true"></i>
+    </div>
+    <div class="phase-body">
+      <div class="rank-section">
+        <div class="rank-row">
+          <span class="rank-label" style="color:#0a7a45">Ranked</span>
+          <div class="rank-track"><div class="rank-fill" style="width:100%;background:linear-gradient(90deg,#43e97b,#38f9d7)"></div></div>
+          <span class="rank-val" style="color:#0a7a45">1 – 250</span>
+        </div>
+        <div class="rank-row">
+          <span class="rank-label" style="color:#b05a00">Indexed</span>
+          <div class="rank-track"><div class="rank-fill" style="width:38%;background:linear-gradient(90deg,#f6d365,#fda085)"></div></div>
+          <span class="rank-val" style="color:#b05a00">251+</span>
+        </div>
+      </div>
+      <div class="tip-box">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        <p><strong>Indexed</strong> = Amazon recognizes your product for a keyword but you are below top 250. Gets less than 0.1% of traffic. <strong>Ranked</strong> = top 1–250 — real traffic flows to you.</p>
+      </div>
+      <ul class="step-list" style="margin-top:12px">
+        <li class="step-item">
+          <div class="step-counter">1</div>
+          <div class="step-content">
+            <h4>Add Keywords to Backend Search Terms</h4>
+            <p>Seller Central → Manage Inventory → Edit Listing → Product Details → Generic Keywords. Add all remaining keywords NOT already in your title or bullets.</p>
+            <div class="tip-box">
+              <i class="ti ti-file-upload" aria-hidden="true"></i>
+              <p><strong>Best practice:</strong> Always use flat file upload — keywords stick better than manual Seller Central editing.</p>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">2</div>
+          <div class="step-content">
+            <h4>Pink Keywords Strategy</h4>
+            <p>Pink keywords = already indexed but not in top 250. Move these from bullet points to backend to free up copy space for stronger terms.</p>
+            <div class="tag-row">
+              <span class="tag t-green">Already indexed</span>
+              <span class="tag t-blue">Move to backend</span>
+              <span class="tag t-purple">Free up bullet copy</span>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">3</div>
+          <div class="step-content">
+            <h4>Cycle Keywords Every 30 Days</h4>
+            <p>Refresh backend search terms monthly. Swap out well-ranked terms. Add new terms you want to build indexing on.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-card p3" id="phase3">
+    <div class="phase-bar"></div>
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number">03</div>
+      <div class="phase-title-wrap">
+        <div class="phase-title">Strike Zone — Page 2 to Page 1</div>
+        <div class="phase-subtitle">Push rank 20–50 keywords onto page 1 for max traffic</div>
+      </div>
+      <i class="ti ti-chevron-down phase-toggle" aria-hidden="true"></i>
+    </div>
+    <div class="phase-body">
+      <div class="success-box">
+        <i class="ti ti-flame" aria-hidden="true"></i>
+        <p><strong>Page 1 gets 80% more impressions than Page 2.</strong> Moving one keyword from rank 30 to rank 10 can dramatically increase your organic traffic.</p>
+      </div>
+      <ul class="step-list" style="margin-top:12px">
+        <li class="step-item">
+          <div class="step-counter">1</div>
+          <div class="step-content">
+            <h4>Identify Strike Zone Keywords</h4>
+            <p>Use Helium 10 Cerebro — filter for keywords where you rank between position 20–50. Prioritize by highest search volume first.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">2</div>
+          <div class="step-content">
+            <h4>Reinforce in Listing Copy</h4>
+            <p>Ensure the keyword is in your title (if high intent), naturally in one bullet point, and in backend search terms.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">3</div>
+          <div class="step-content">
+            <h4>Top 5 Ranking Factors</h4>
+            <div class="tag-row">
+              <span class="tag t-green">① Organic sales from keyword</span>
+              <span class="tag t-green">② Click-through rate</span>
+              <span class="tag t-green">③ Conversion rate</span>
+              <span class="tag t-green">④ PPC sales from keyword</span>
+              <span class="tag t-green">⑤ 180-day average sales</span>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">4</div>
+          <div class="step-content">
+            <h4>Use PPC to Accelerate Ranking</h4>
+            <p>Run exact match PPC campaigns on strike zone keywords. PPC sales directly boost organic ranking. Reduce spend as organic position improves.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-card p4" id="phase4">
+    <div class="phase-bar"></div>
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number">04</div>
+      <div class="phase-title-wrap">
+        <div class="phase-title">Search Query Performance Report</div>
+        <div class="phase-subtitle">Use Amazon's own data to track and grow market share</div>
+      </div>
+      <i class="ti ti-chevron-down phase-toggle" aria-hidden="true"></i>
+    </div>
+    <div class="phase-body">
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-counter">1</div>
+          <div class="step-content">
+            <h4>Access the Report</h4>
+            <p>Seller Central → Brand Analytics → Search Query Performance. Shows impressions, clicks, cart adds and purchases for each keyword.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">2</div>
+          <div class="step-content">
+            <h4>Analyze and Act</h4>
+            <div class="tag-row">
+              <span class="tag t-red">High impressions + low CTR → Fix main image or title</span>
+              <span class="tag t-orange">High clicks + low CVR → Fix price, images, reviews</span>
+              <span class="tag t-blue">High volume + zero share → Growth target keyword</span>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">3</div>
+          <div class="step-content">
+            <h4>Recommended Tracking Tools</h4>
+            <div class="tools-grid">
+              <div class="tool-card">
+                <i class="ti ti-chart-line" style="color:#667eea" aria-hidden="true"></i>
+                <h4>Helium 10 Cerebro</h4>
+                <p>Keyword ranking + index checker built-in. Best for organic and PPC visibility.</p>
+              </div>
+              <div class="tool-card">
+                <i class="ti ti-brand-amazon" style="color:#f5576c" aria-hidden="true"></i>
+                <h4>SQP Report</h4>
+                <p>Amazon internal data. Best for understanding organic impact from PPC.</p>
+              </div>
+              <div class="tool-card">
+                <i class="ti ti-users" style="color:#43e97b" aria-hidden="true"></i>
+                <h4>Data Dive</h4>
+                <p>Competitor keyword gap analysis. See how you stack up on specific terms.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase-card p5" id="phase5">
+    <div class="phase-bar"></div>
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number">05</div>
+      <div class="phase-title-wrap">
+        <div class="phase-title">Prompt & Intent Based SEO <span class="new-badge">NEW</span></div>
+        <div class="phase-subtitle">Future-proof for Amazon Rufus + OpenAI AI-powered search</div>
+      </div>
+      <i class="ti ti-chevron-down phase-toggle" aria-hidden="true"></i>
+    </div>
+    <div class="phase-body">
+      <div class="tip-box">
+        <i class="ti ti-robot" aria-hidden="true"></i>
+        <p><strong>Amazon has partnered with OpenAI.</strong> Search is shifting from keyword matching to question-based intent. Customers will ask "Which supplement absorbs best?" — your listing must answer these questions to appear in AI results.</p>
+      </div>
+      <ul class="step-list" style="margin-top:12px">
+        <li class="step-item">
+          <div class="step-counter">1</div>
+          <div class="step-content">
+            <h4>Identify Top Questions for Your Category</h4>
+            <p>Search your top keyword on Amazon. Look at Rufus questions alongside results and below your product page. These are your content roadmap.</p>
+            <div class="tag-row">
+              <span class="tag t-blue">Search on Amazon</span>
+              <span class="tag t-blue">Find Rufus questions</span>
+              <span class="tag t-blue">Note questions on your PDP</span>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">2</div>
+          <div class="step-content">
+            <h4>Answer Questions in Bullet Points (Without Stating the Question)</h4>
+            <p>Do NOT write the question itself in bullets. Write the answer naturally and descriptively.</p>
+            <div class="tip-box">
+              <i class="ti ti-arrows-right-left" aria-hidden="true"></i>
+              <p><strong>Example:</strong> Instead of "Q: How does this support energy?" — write: "Works at cellular level to help mitochondria convert sugar and fats into usable energy."</p>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">3</div>
+          <div class="step-content">
+            <h4>Add FAQ Content to A+ Content</h4>
+            <p>Create A+ sections with questions as headlines followed by detailed answers. Use the FAQ module if available. Rufus pulls answers directly from your A+ content.</p>
+            <div class="warn-box">
+              <i class="ti ti-eye" aria-hidden="true"></i>
+              <p><strong>Crawlable text only!</strong> Only text you can highlight and copy gets indexed. Text baked inside images is invisible to the algorithm — never put keywords inside image graphics.</p>
+            </div>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">4</div>
+          <div class="step-content">
+            <h4>Populate the Classic Q&A Section</h4>
+            <p>Pre-answer customer questions proactively. Focus on the same Rufus questions you identified. This section carries SEO weight and feeds AI responses.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-counter">5</div>
+          <div class="step-content">
+            <h4>Content Structure: Product First, Then Differentiators</h4>
+            <div class="tag-row">
+              <span class="tag t-red">Old: "Our unique formula is different because..."</span>
+              <span class="tag t-green">New: Explain what the product IS first → then differentiate</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="phase-card pc" id="checklist">
+    <div class="phase-bar"></div>
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number"><i class="ti ti-checklist" style="font-size:18px;color:#fff" aria-hidden="true"></i></div>
+      <div class="phase-title-wrap">
+        <div class="phase-title">Listing Optimization Checklist</div>
+        <div class="phase-subtitle">Run through this every time you optimize a listing</div>
+      </div>
+      <i class="ti ti-chevron-down phase-toggle" aria-hidden="true"></i>
+    </div>
+    <div class="phase-body">
+      <div class="checklist-grid">
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Top keyword in first 5 words of title</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Same keyword NOT repeated 3+ times in title</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Bullet points are descriptive & answer questions</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Keywords placed naturally in bullets</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Backend search terms updated via flat file</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>A+ Content has FAQ-style answers</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Only crawlable text used for indexing</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Q&A section populated proactively</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Strike zone keywords targeted via PPC</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Search Query Report reviewed this month</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Rufus top questions identified for product</span></div>
+        <div class="check-item"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Backend keywords cycled in last 30 days</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="phase-card pr" id="rules">
+    <div class="phase-bar"></div>
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-number"><i class="ti ti-alert-circle" style="font-size:18px;color:#fff" aria-hidden="true"></i></div>
+      <div class="phase-title-wrap">
+        <div class="phase-title">Critical Rules to Remember</div>
+        <div class="phase-subtitle">Break these and your SEO suffers badly</div>
+      </div>
+      <i class="ti ti-chevron-down phase-toggle" aria-hidden="true"></i>
+    </div>
+    <div class="phase-body">
+      <ul class="rules-list">
+        <li class="rule-item"><div class="rule-dot"></div><p><strong>Title keyword limit:</strong> Same keyword cannot appear 3+ times in title — Amazon auto-rewrites your listing if you do this.</p></li>
+        <li class="rule-item"><div class="rule-dot"></div><p><strong>Keyword stuffing is dead:</strong> Amazon's algorithm is smarter now. Stuffing the same keyword repeatedly reduces relevance score.</p></li>
+        <li class="rule-item"><div class="rule-dot"></div><p><strong>Use flat file for backend:</strong> Always update backend search terms via flat file — far more reliable than manual Seller Central editing.</p></li>
+        <li class="rule-item"><div class="rule-dot"></div><p><strong>Ranking vs Indexing:</strong> Ranked = top 1–250 results. Indexed = below 250 — less than 0.1% of search traffic reaches you there.</p></li>
+        <li class="rule-item"><div class="rule-dot"></div><p><strong>Page 1 vs Page 2:</strong> Page 1 gets ~80% more impressions — Strike Zone keywords are your single biggest growth lever.</p></li>
+        <li class="rule-item"><div class="rule-dot"></div><p><strong>Crawlable text only in A+:</strong> Text inside images is NOT indexed. Always place keywords in actual text elements, not inside graphics.</p></li>
+        <li class="rule-item"><div class="rule-dot"></div><p><strong>Beware Rufus third-party tools:</strong> Most are AI hallucinations with fabricated data. Rely on manual checks and Amazon's own reports.</p></li>
+        <li class="rule-item"><div class="rule-dot"></div><p><strong>SEO is a long game:</strong> Results take 30–90 days. You are building a head start over competitors who are not doing Phase 5 yet.</p></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">Amazon SEO Guide — Based on My Amazon Guy Masterclass &nbsp;|&nbsp; Review & update every 30 days</div>
+
+<script>
+function togglePhase(header){
+  header.parentElement.classList.toggle('open');
+}
+function goTo(id,pill){
+  var el=document.getElementById(id);
+  if(el){el.scrollIntoView({behavior:'smooth',block:'start'});if(!el.classList.contains('open'))el.classList.add('open')}
+  document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('active')});
+  pill.classList.add('active');
+}
+</script>
+</body>
+</html>
